@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://baos6pkrj02wr"]
+
+[ext_resource type="Texture2D" uid="uid://cx71v0fr6skny" path="res://Circle_-_black_simple.svg.png" id="1_wltir"]
+[ext_resource type="Script" uid="uid://d4gcx6eixxv88" path="res://area_2d.gd" id="2_jiowd"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_jiowd"]
+bounce = 1.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2x7xp"]
+radius = 33.01515
+
+[node name="RigidBody2D" type="RigidBody2D" unique_id=1885298090]
+collision_mask = 3
+physics_material_override = SubResource("PhysicsMaterial_jiowd")
+script = ExtResource("2_jiowd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=876683935]
+shape = SubResource("CircleShape2D_2x7xp")
+
+[node name="Node" type="Node2D" parent="." unique_id=2044503195]
+
+[node name="Sprite2D" type="Sprite2D" parent="Node" unique_id=193107846]
+position = Vector2(0, -9.536743e-07)
+scale = Vector2(0.02, 0.02)
+texture = ExtResource("1_wltir")
+
+[node name="Area2D" type="Area2D" parent="Node" unique_id=1242583144]
+collision_mask = 2
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Node/Area2D" unique_id=349066256]
+shape = SubResource("CircleShape2D_2x7xp")
+
+[node name="Timer" type="Timer" parent="." unique_id=1424170889]
+wait_time = 20.0
+one_shot = true
+autostart = true
+
+[node name="Timer2" type="Timer" parent="." unique_id=468925710]
+wait_time = 5.0
+one_shot = true
+autostart = true
+
+[connection signal="area_entered" from="Node/Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="body_entered" from="Node/Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_shape_entered" from="Node/Area2D" to="." method="_on_area_2d_body_shape_entered"]
